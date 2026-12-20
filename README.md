@@ -155,7 +155,10 @@ Use an absolute path to move files: `I:\Musik\%1\[%4] %3\%6 - %2`
 
 ## Changelog
 
-### v2.4 (current)
+### v2.5 (current)
+- Discogs-Suche: Bei Compilations wird immer mit dem Künstler "Various" gesucht, auch wenn in den Tags bzw. im Suchfeld "Various Artists" steht — Discogs findet Sampler mit "Various" deutlich zuverlässiger. Das Suchfeld im Dialog bleibt unverändert, nur die Anfrage an Discogs wird normalisiert (MusicBrainz-Suche unverändert).
+
+### v2.4
 - Bugfix: Das Jahr-Feld (TDRC/TDOR) wird beim Speichern jetzt immer auf eine reine 4-stellige Jahreszahl gekürzt, unabhängig von der Quelle (getippt, eingefügt, aus Discogs/MusicBrainz übernommen) — z.B. "1958-05-03" wird zu "1958" statt unverändert übernommen zu werden
 
 ### v2.3

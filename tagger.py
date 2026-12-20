@@ -857,9 +857,14 @@ class DiscogsSearchThread(QThread):
             # chars like "Distain!" are handled correctly by the full-text index.
             # Use q= so both releases AND masters are returned,
             # then filter client-side by album title words
+            # Compilations: Discogs finds samplers far more reliably with the
+            # artist "Various" than with "Various Artists" -> always normalize.
+            artist = self.artist
+            if artist and 'various' in artist.lower():
+                artist = 'Various'
             parts = []
-            if self.artist:
-                parts.append(self.artist)
+            if artist:
+                parts.append(artist)
             if self.album:
                 parts.append(self.album)
             params = {'per_page': 50, 'q': ' '.join(parts) if parts else '*'}
@@ -5711,7 +5716,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(title)
 
         for text, style in [
-            ("Version: 2.4", "color: #a6adc8; font-size: 12px;"),
+            ("Version: 2.5", "color: #a6adc8; font-size: 12px;"),
             ("© PolzeSoft 2026", "color: #6c7086; font-size: 12px;"),
         ]:
             lbl = QLabel(text)
